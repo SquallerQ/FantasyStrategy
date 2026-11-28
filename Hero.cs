@@ -107,12 +107,6 @@ public partial class Hero : Node2D
   public override void _UnhandledInput(InputEvent @event)
   {
 
-    if (@event.IsActionPressed("restore_movement"))
-    {
-      RestoreMovementPoints();
-      return;
-    }
-
     if (@event is InputEventMouseButton mouseEvent)
     {
       if (!mouseEvent.Pressed || _isMoving)
