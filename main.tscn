@@ -56,11 +56,19 @@ position = Vector2(48, 16)
 [node name="AdventureMap" type="Node" parent="." unique_id=959614286]
 script = ExtResource("5_lquwl")
 
-[node name="PathPreview" type="Line2D" parent="." unique_id=2047898936]
+[node name="PathPreview" type="Node2D" parent="." unique_id=897154886]
 z_index = 1
-width = 4.0
-antialiased = true
 script = ExtResource("5_7mycd")
+
+[node name="ReachableLine" type="Line2D" parent="PathPreview" unique_id=80560906]
+width = 4.0
+default_color = Color(0.6431373, 0.8392157, 0.36862746, 1)
+antialiased = true
+
+[node name="UnreachableLine" type="Line2D" parent="PathPreview" unique_id=1792935843]
+width = 4.0
+default_color = Color(0.9098039, 0.41960785, 0.3647059, 1)
+antialiased = true
 
 [node name="TurnManager" type="Node" parent="." unique_id=1412079650]
 script = ExtResource("8_5vw27")

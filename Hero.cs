@@ -211,7 +211,12 @@ public partial class Hero : Node2D
     _selectedCell = targetCell;
     _selectedPath = newPath;
 
-    _pathPreview.ShowPath(newPath);
+    int reachableIndex = _map.GetReachablePathIndex(
+        newPath,
+        _movementPoints
+    );
+
+    _pathPreview.ShowPath(newPath, reachableIndex);
   }
 
   private void ClearSelectedPath()

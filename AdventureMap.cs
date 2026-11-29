@@ -82,4 +82,25 @@ public partial class AdventureMap : Node
         tileData.GetCustomData("movement_cost").AsInt32()
     );
   }
+  public int GetReachablePathIndex(Vector2I[] path, int movementPoints)
+  {
+    if (path.Length == 0)
+      return -1;
+
+    int reachableIndex = 0;
+    int remainingPoints = movementPoints;
+
+    for (int i = 1; i < path.Length; i++)
+    {
+      int cost = GetMovementCost(path[i]);
+
+      if (remainingPoints < cost)
+        break;
+
+      remainingPoints -= cost;
+      reachableIndex = i;
+    }
+
+    return reachableIndex;
+  }
 }
