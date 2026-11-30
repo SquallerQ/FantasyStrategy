@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bt5yqxsqqbp1t" path="res://AdventureMap.cs" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bqiqoxus5r0kt" path="res://TurnManager.cs" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://HUD.cs" id="9_kek77"]
+[ext_resource type="PackedScene" uid="uid://ciknp5oh84nt7" path="res://GoldPile.tscn" id="10_4c57u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -93,3 +94,16 @@ text = "Movement: 10/10"
 [node name="EndTurnButton" type="Button" parent="HUD/VBoxContainer" unique_id=847246342]
 layout_mode = 2
 text = "End Turn"
+
+[node name="MapObjects" type="Node2D" parent="." unique_id=1024591314]
+
+[node name="GoldPile" parent="MapObjects" unique_id=321338818 instance=ExtResource("10_4c57u")]
+position = Vector2(40, -57)
+
+[node name="GoldPile2" parent="MapObjects" unique_id=1190016750 instance=ExtResource("10_4c57u")]
+position = Vector2(94, -34)
+Amount = 1000
+
+[node name="GoldPile3" parent="MapObjects" unique_id=250903955 instance=ExtResource("10_4c57u")]
+position = Vector2(-114, -19)
+Amount = 700

@@ -97,6 +97,8 @@ public partial class Hero : Node2D
       _movementPoints -= cost;
       NotifyMovementPointsChanged();
 
+      _map.InteractWithCell(_currentCell);
+
       GD.Print($"Movement points: {_movementPoints}/{_maxMovementPoints}");
     }
 

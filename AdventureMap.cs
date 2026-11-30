@@ -1,16 +1,19 @@
 using Godot;
 using System.Linq;
+using System.Collections.Generic;
 
 public partial class AdventureMap : Node
 {
   private TileMapLayer _ground;
   private AStarGrid2D _pathfinder;
+  private readonly Dictionary<Vector2I, GoldPile> _goldPiles = new();
 
   public override void _Ready()
   {
     _ground = GetParent().GetNode<TileMapLayer>("Ground");
 
     SetupPathfinder();
+    RegisterMapObjects();
   }
 
   private void SetupPathfinder()
@@ -102,5 +105,38 @@ public partial class AdventureMap : Node
     }
 
     return reachableIndex;
+  }
+
+  private void RegisterMapObjects()
+  {
+    Node2D mapObjects = GetParent().GetNode<Node2D>("MapObjects");
+
+    foreach (Node child in mapObjects.GetChildren())
+    {
+      if (child is not GoldPile gold)
+        continue;
+
+      Vector2 localPosition = _ground.ToLocal(
+          gold.GlobalPosition
+      );
+
+      Vector2I cell = _ground.LocalToMap(localPosition);
+
+      gold.GlobalPosition = _ground.ToGlobal(
+          _ground.MapToLocal(cell)
+      );
+
+      _goldPiles.Add(cell, gold);
+    }
+  }
+
+  public void InteractWithCell(Vector2I cell)
+  {
+    if (_goldPiles.TryGetValue(cell, out GoldPile gold))
+    {
+      _goldPiles.Remove(cell);
+
+      gold.Collect();
+    }
   }
 }

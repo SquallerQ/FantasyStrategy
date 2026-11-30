@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ciknp5oh84nt7"]
+
+[ext_resource type="Script" path="res://GoldPile.cs" id="1_gold"]
+
+[node name="GoldPile" type="Node2D" unique_id=321338818]
+script = ExtResource("1_gold")
