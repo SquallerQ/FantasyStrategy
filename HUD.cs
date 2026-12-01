@@ -8,6 +8,11 @@ public partial class HUD : CanvasLayer
   private Label _dayLabel;
   private Label _movementLabel;
   private Button _endTurnButton;
+  private PlayerResources _playerResources;
+
+  private Label _goldLabel;
+  private Label _woodLabel;
+  private Label _oreLabel;
 
   public override void _Ready()
   {
@@ -36,6 +41,16 @@ public partial class HUD : CanvasLayer
         _hero.MovementPoints,
         _hero.MaxMovementPoints
     );
+
+    _playerResources = GetParent().GetNode<PlayerResources>("PlayerResources");
+
+    _goldLabel = GetNode<Label>("VBoxContainer/GoldLabel");
+    _woodLabel = GetNode<Label>("VBoxContainer/WoodLabel");
+    _oreLabel = GetNode<Label>("VBoxContainer/OreLabel");
+
+    _playerResources.ResourcesChanged += UpdateResources;
+
+    UpdateResources();
   }
 
   private void UpdateDay(int day)
@@ -63,5 +78,16 @@ public partial class HUD : CanvasLayer
     _hero.MovementPointsChanged -= UpdateMovementPoints;
 
     _endTurnButton.Pressed -= OnEndTurnPressed;
+    _playerResources.ResourcesChanged -= UpdateResources;
+  }
+  private void UpdateResources()
+  {
+    int gold = _playerResources.GetAmount(ResourceType.Gold);
+    int wood = _playerResources.GetAmount(ResourceType.Wood);
+    int ore = _playerResources.GetAmount(ResourceType.Ore);
+
+    _goldLabel.Text = $"Gold: {gold}";
+    _woodLabel.Text = $"Wood: {wood}";
+    _oreLabel.Text = $"Ore: {ore}";
   }
 }

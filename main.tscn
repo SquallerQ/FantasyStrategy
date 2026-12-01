@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bs5rrhcdcawfg" path="res://PathPreview.cs" id="5_7mycd"]
 [ext_resource type="Script" uid="uid://bt5yqxsqqbp1t" path="res://AdventureMap.cs" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bqiqoxus5r0kt" path="res://TurnManager.cs" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://cintaqbgdb14y" path="res://PlayerResources.cs" id="9_efxa6"]
 [ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://HUD.cs" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://ciknp5oh84nt7" path="res://GoldPile.tscn" id="10_4c57u"]
 
@@ -74,6 +75,9 @@ antialiased = true
 [node name="TurnManager" type="Node" parent="." unique_id=1412079650]
 script = ExtResource("8_5vw27")
 
+[node name="PlayerResources" type="Node" parent="." unique_id=1193351205]
+script = ExtResource("9_efxa6")
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=2112906175]
 script = ExtResource("9_kek77")
 
@@ -90,6 +94,15 @@ text = "Day 1"
 [node name="MovementLabel" type="Label" parent="HUD/VBoxContainer" unique_id=481430139]
 layout_mode = 2
 text = "Movement: 10/10"
+
+[node name="GoldLabel" type="Label" parent="HUD/VBoxContainer" unique_id=449672031]
+layout_mode = 2
+
+[node name="WoodLabel" type="Label" parent="HUD/VBoxContainer" unique_id=797324060]
+layout_mode = 2
+
+[node name="OreLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1444854301]
+layout_mode = 2
 
 [node name="EndTurnButton" type="Button" parent="HUD/VBoxContainer" unique_id=847246342]
 layout_mode = 2

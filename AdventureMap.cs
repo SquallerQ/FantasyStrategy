@@ -7,15 +7,18 @@ public partial class AdventureMap : Node
   private TileMapLayer _ground;
   private AStarGrid2D _pathfinder;
   private readonly Dictionary<Vector2I, GoldPile> _goldPiles = new();
+  private PlayerResources _playerResources;
 
   public override void _Ready()
   {
     _ground = GetParent().GetNode<TileMapLayer>("Ground");
 
+    _playerResources = GetParent()
+        .GetNode<PlayerResources>("PlayerResources");
+
     SetupPathfinder();
     RegisterMapObjects();
   }
-
   private void SetupPathfinder()
   {
     _pathfinder = new AStarGrid2D();
@@ -136,7 +139,7 @@ public partial class AdventureMap : Node
     {
       _goldPiles.Remove(cell);
 
-      gold.Collect();
+      gold.Collect(_playerResources);
     }
   }
 }

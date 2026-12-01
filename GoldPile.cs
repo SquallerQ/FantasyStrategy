@@ -17,8 +17,10 @@ public partial class GoldPile : Node2D
     DrawCircle(new Vector2(0, -5), 3, Colors.Khaki);
   }
 
-  public void Collect()
+  public void Collect(PlayerResources resources)
   {
+    resources.AddResource(ResourceType.Gold, Amount);
+
     GD.Print($"Collected {Amount} gold");
 
     QueueFree();
