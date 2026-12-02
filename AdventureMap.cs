@@ -6,7 +6,7 @@ public partial class AdventureMap : Node
 {
   private TileMapLayer _ground;
   private AStarGrid2D _pathfinder;
-  private readonly Dictionary<Vector2I, GoldPile> _goldPiles = new();
+  private readonly Dictionary<Vector2I, MapObject> _mapObjects = new();
   private PlayerResources _playerResources;
 
   public override void _Ready()
@@ -116,30 +116,49 @@ public partial class AdventureMap : Node
 
     foreach (Node child in mapObjects.GetChildren())
     {
-      if (child is not GoldPile gold)
+      if (child is not MapObject mapObject)
         continue;
 
       Vector2 localPosition = _ground.ToLocal(
-          gold.GlobalPosition
+          mapObject.GlobalPosition
       );
 
       Vector2I cell = _ground.LocalToMap(localPosition);
 
-      gold.GlobalPosition = _ground.ToGlobal(
+      if (!IsWalkable(cell))
+      {
+        GD.PushError(
+            $"Object {mapObject.Name} is on an invalid cell {cell}"
+        );
+
+        continue;
+      }
+
+      if (!_mapObjects.TryAdd(cell, mapObject))
+      {
+        GD.PushError(
+            $"Multiple map objects on cell {cell}: {mapObject.Name}"
+        );
+
+        continue;
+      }
+
+      mapObject.GlobalPosition = _ground.ToGlobal(
           _ground.MapToLocal(cell)
       );
-
-      _goldPiles.Add(cell, gold);
     }
   }
 
   public void InteractWithCell(Vector2I cell)
   {
-    if (_goldPiles.TryGetValue(cell, out GoldPile gold))
-    {
-      _goldPiles.Remove(cell);
+    if (!_mapObjects.TryGetValue(cell, out MapObject mapObject))
+      return;
 
-      gold.Collect(_playerResources);
+    mapObject.Interact(_playerResources);
+
+    if (mapObject.IsQueuedForDeletion())
+    {
+      _mapObjects.Remove(cell);
     }
   }
 }

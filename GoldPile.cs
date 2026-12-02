@@ -1,7 +1,6 @@
-
 using Godot;
 
-public partial class GoldPile : Node2D
+public partial class GoldPile : MapObject
 {
   [Export]
   public int Amount { get; set; } = 500;
@@ -17,7 +16,7 @@ public partial class GoldPile : Node2D
     DrawCircle(new Vector2(0, -5), 3, Colors.Khaki);
   }
 
-  public void Collect(PlayerResources resources)
+  public override void Interact(PlayerResources resources)
   {
     resources.AddResource(ResourceType.Gold, Amount);
 
