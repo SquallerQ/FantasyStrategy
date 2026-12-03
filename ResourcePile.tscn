@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dvfadfwktkfwp"]
+
+[ext_resource type="Script" uid="uid://b10xmat8qjg0g" path="res://ResourcePile.cs" id="1_fxjrb"]
+
+[node name="ResourcePile" type="Node2D" unique_id=1550550249]
+script = ExtResource("1_fxjrb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=260427811]
