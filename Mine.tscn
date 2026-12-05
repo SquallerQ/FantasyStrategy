@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bdytqn802psii"]
+
+[ext_resource type="Script" uid="uid://dbd0h3b4ksuol" path="res://Mine.cs" id="1_7ql7s"]
+[ext_resource type="Texture2D" uid="uid://i51g2ql6pesl" path="res://assets/buildings/gold_mine.png" id="2_ir2nd"]
+[ext_resource type="Texture2D" uid="uid://d2hvf516cedlw" path="res://assets/buildings/flag_blue.png.png" id="3_dtnmp"]
+
+[node name="Mine" type="Node2D" unique_id=1109838148]
+script = ExtResource("1_7ql7s")
+Icon = ExtResource("2_ir2nd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=674233950]
+texture = ExtResource("2_ir2nd")
+
+[node name="Flag" type="Sprite2D" parent="." unique_id=533888264]
+visible = false
+z_index = 1
+position = Vector2(38, 5)
+scale = Vector2(0.31451613, 0.37184873)
+texture = ExtResource("3_dtnmp")

@@ -15,6 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://d2h0te86qc552" path="res://assets/resources/gold.png" id="13_w48qg"]
 [ext_resource type="Texture2D" uid="uid://duhvcfc6d6sdx" path="res://assets/resources/ore.png" id="14_vivmo"]
 [ext_resource type="Texture2D" uid="uid://bbiesbd5j2ce0" path="res://assets/resources/wood.png" id="15_wood"]
+[ext_resource type="PackedScene" uid="uid://bdytqn802psii" path="res://Mine.tscn" id="16_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://botssh33tfxg" path="res://assets/buildings/sawmillpng.png" id="17_074og"]
+[ext_resource type="Texture2D" uid="uid://cpa731kbwix55" path="res://assets/buildings/ore_mine.png" id="18_cegan"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -140,3 +143,21 @@ position = Vector2(43, -61)
 Type = 2
 Amount = 3
 Icon = ExtResource("14_vivmo")
+
+[node name="GoldMine" parent="MapObjects" unique_id=1109838148 node_paths=PackedStringArray("_turnManager") instance=ExtResource("16_2cqfq")]
+position = Vector2(113, -122)
+_turnManager = NodePath("../../TurnManager")
+
+[node name="Sawmill" parent="MapObjects" unique_id=1784514400 node_paths=PackedStringArray("_turnManager") instance=ExtResource("16_2cqfq")]
+position = Vector2(-115, -122)
+Type = 1
+DailyIncome = 2
+Icon = ExtResource("17_074og")
+_turnManager = NodePath("../../TurnManager")
+
+[node name="OreMine" parent="MapObjects" unique_id=694791063 node_paths=PackedStringArray("_turnManager") instance=ExtResource("16_2cqfq")]
+position = Vector2(14, -123)
+Type = 2
+DailyIncome = 2
+Icon = ExtResource("18_cegan")
+_turnManager = NodePath("../../TurnManager")
