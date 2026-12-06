@@ -1,5 +1,5 @@
-
 using Godot;
+using System.Threading.Tasks;
 
 public partial class Mine : MapObject
 {
@@ -33,16 +33,18 @@ public partial class Mine : MapObject
     _turnManager.DayChanged += OnDayChanged;
   }
 
-  public override void Interact(PlayerResources resources)
+  public override Task InteractAsync(PlayerResources resources, Hero hero)
   {
     if (_owner == resources)
-      return;
+      return Task.CompletedTask;
 
     _owner = resources;
 
     _flag.Visible = true;
 
     GD.Print($"Captured {Type} mine");
+
+    return Task.CompletedTask;
   }
 
   private void OnDayChanged(int day)

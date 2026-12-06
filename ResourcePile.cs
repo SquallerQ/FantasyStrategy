@@ -1,4 +1,5 @@
 using Godot;
+using System.Threading.Tasks;
 
 public partial class ResourcePile : MapObject
 {
@@ -17,13 +18,14 @@ public partial class ResourcePile : MapObject
 
     sprite.Texture = Icon;
   }
-  public override void Interact(PlayerResources resources)
+  public override Task InteractAsync(PlayerResources resources, Hero hero)
   {
-    
     resources.AddResource(Type, Amount);
 
     GD.Print($"Collected {Amount} {Type}");
 
     QueueFree();
+
+    return Task.CompletedTask;
   }
 }

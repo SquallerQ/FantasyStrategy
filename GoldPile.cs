@@ -1,4 +1,5 @@
 using Godot;
+using System.Threading.Tasks;
 
 public partial class GoldPile : MapObject
 {
@@ -16,12 +17,14 @@ public partial class GoldPile : MapObject
     DrawCircle(new Vector2(0, -5), 3, Colors.Khaki);
   }
 
-  public override void Interact(PlayerResources resources)
+  public override Task InteractAsync(PlayerResources resources, Hero hero)
   {
     resources.AddResource(ResourceType.Gold, Amount);
 
     GD.Print($"Collected {Amount} gold");
 
     QueueFree();
+
+    return Task.CompletedTask;
   }
 }

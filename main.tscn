@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cintaqbgdb14y" path="res://PlayerResources.cs" id="9_efxa6"]
 [ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://HUD.cs" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://ciknp5oh84nt7" path="res://GoldPile.tscn" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://bwjqjhwsfhf07" path="res://RewardDialog.cs" id="11_82xsv"]
 [ext_resource type="PackedScene" uid="uid://dvfadfwktkfwp" path="res://ResourcePile.tscn" id="12_dg77c"]
 [ext_resource type="Texture2D" uid="uid://d2h0te86qc552" path="res://assets/resources/gold.png" id="13_w48qg"]
 [ext_resource type="Texture2D" uid="uid://duhvcfc6d6sdx" path="res://assets/resources/ore.png" id="14_vivmo"]
@@ -18,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bdytqn802psii" path="res://Mine.tscn" id="16_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://botssh33tfxg" path="res://assets/buildings/sawmillpng.png" id="17_074og"]
 [ext_resource type="Texture2D" uid="uid://cpa731kbwix55" path="res://assets/buildings/ore_mine.png" id="18_cegan"]
+[ext_resource type="PackedScene" uid="uid://cgrhpsegafd7h" path="res://TreasureChest.tscn" id="20_getpj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -115,6 +117,15 @@ layout_mode = 2
 layout_mode = 2
 text = "End Turn"
 
+[node name="ExperienceLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1968049280]
+layout_mode = 2
+text = "Experience: 0"
+
+[node name="RewardDialog" type="AcceptDialog" parent="HUD" unique_id=1376087901]
+title = "Treasure Chest"
+size = Vector2i(360, 200)
+script = ExtResource("11_82xsv")
+
 [node name="MapObjects" type="Node2D" parent="." unique_id=1024591314]
 
 [node name="GoldPile" parent="MapObjects" unique_id=321338818 instance=ExtResource("10_4c57u")]
@@ -161,3 +172,11 @@ Type = 2
 DailyIncome = 2
 Icon = ExtResource("18_cegan")
 _turnManager = NodePath("../../TurnManager")
+
+[node name="TreasureChest" parent="MapObjects" unique_id=1288778342 node_paths=PackedStringArray("_rewardDialog") instance=ExtResource("20_getpj")]
+position = Vector2(-48, -15)
+_rewardDialog = NodePath("../../HUD/RewardDialog")
+
+[node name="TreasureChest2" parent="MapObjects" unique_id=1068442281 node_paths=PackedStringArray("_rewardDialog") instance=ExtResource("20_getpj")]
+position = Vector2(-133, 44)
+_rewardDialog = NodePath("../../HUD/RewardDialog")

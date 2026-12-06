@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cgrhpsegafd7h"]
+
+[ext_resource type="Script" uid="uid://clopsmg65q5h8" path="res://TreasureChest.cs" id="1_20cyw"]
+[ext_resource type="Texture2D" uid="uid://bkwt8fx5susba" path="res://assets/objects/chest.png" id="2_en0go"]
+
+[node name="TreasureChest" type="Node2D" unique_id=1288778342]
+script = ExtResource("1_20cyw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=200249040]
+texture = ExtResource("2_en0go")

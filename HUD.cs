@@ -13,6 +13,7 @@ public partial class HUD : CanvasLayer
   private Label _goldLabel;
   private Label _woodLabel;
   private Label _oreLabel;
+  private Label _experienceLabel;
 
   public override void _Ready()
   {
@@ -21,6 +22,8 @@ public partial class HUD : CanvasLayer
 
     _dayLabel = GetNode<Label>("VBoxContainer/DayLabel");
 
+
+
     _movementLabel = GetNode<Label>(
         "VBoxContainer/MovementLabel"
     );
@@ -28,6 +31,10 @@ public partial class HUD : CanvasLayer
     _endTurnButton = GetNode<Button>(
         "VBoxContainer/EndTurnButton"
     );
+
+    _experienceLabel = GetNode<Label>("VBoxContainer/ExperienceLabel");
+    _hero.ExperienceChanged += UpdateExperience;
+    UpdateExperience(_hero.Experience);
 
     _turnManager.DayChanged += UpdateDay;
 
@@ -79,6 +86,7 @@ public partial class HUD : CanvasLayer
 
     _endTurnButton.Pressed -= OnEndTurnPressed;
     _playerResources.ResourcesChanged -= UpdateResources;
+    _hero.ExperienceChanged -= UpdateExperience;
   }
   private void UpdateResources()
   {
@@ -89,5 +97,9 @@ public partial class HUD : CanvasLayer
     _goldLabel.Text = $"Gold: {gold}";
     _woodLabel.Text = $"Wood: {wood}";
     _oreLabel.Text = $"Ore: {ore}";
+  }
+  private void UpdateExperience(int experience)
+  {
+    _experienceLabel.Text = $"Experience: {experience}";
   }
 }

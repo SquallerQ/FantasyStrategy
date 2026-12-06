@@ -35,6 +35,11 @@ public partial class Hero : Node2D
 
   private TurnManager _turnManager;
 
+  [Signal]
+  public delegate void ExperienceChangedEventHandler(int experience);
+
+  public int Experience { get; private set; } = 0;
+
   public override void _Ready()
   {
     _movementPoints = _maxMovementPoints;
@@ -97,7 +102,10 @@ public partial class Hero : Node2D
       _movementPoints -= cost;
       NotifyMovementPointsChanged();
 
-      _map.InteractWithCell(_currentCell);
+      bool requiresStop = await _map.InteractWithCellAsync(_currentCell, this);
+
+      if (requiresStop)
+        break;
 
       GD.Print($"Movement points: {_movementPoints}/{_maxMovementPoints}");
     }
@@ -265,5 +273,16 @@ public partial class Hero : Node2D
         _movementPoints,
         _maxMovementPoints
     );
+  }
+  public void AddExperience(int amount)
+  {
+    if (amount <= 0)
+      return;
+
+    Experience += amount;
+
+    EmitSignal(SignalName.ExperienceChanged, Experience);
+
+    GD.Print($"Hero experience: {Experience}");
   }
 }

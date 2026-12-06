@@ -1,6 +1,12 @@
 using Godot;
+using System.Threading.Tasks;
 
 public abstract partial class MapObject : Node2D
 {
-  public abstract void Interact(PlayerResources resources);
+  public virtual bool RequiresStop => false;
+  
+  public abstract Task InteractAsync(
+      PlayerResources resources,
+      Hero hero
+  );
 }

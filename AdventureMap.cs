@@ -1,6 +1,7 @@
 using Godot;
 using System.Linq;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public partial class AdventureMap : Node
 {
@@ -149,16 +150,23 @@ public partial class AdventureMap : Node
     }
   }
 
-  public void InteractWithCell(Vector2I cell)
+  public async Task<bool> InteractWithCellAsync(
+    Vector2I cell,
+    Hero hero
+)
   {
     if (!_mapObjects.TryGetValue(cell, out MapObject mapObject))
-      return;
+      return false;
 
-    mapObject.Interact(_playerResources);
+    bool requiresStop = mapObject.RequiresStop;
+
+    await mapObject.InteractAsync(_playerResources, hero);
 
     if (mapObject.IsQueuedForDeletion())
     {
       _mapObjects.Remove(cell);
     }
+
+    return requiresStop;
   }
 }
