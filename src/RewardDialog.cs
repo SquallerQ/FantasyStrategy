@@ -16,10 +16,7 @@ public partial class RewardDialog : AcceptDialog
     Canceled += OnGoldSelected;
   }
 
-  public Task<bool> ChooseRewardAsync(
-      int gold,
-      int experience
-  )
+  public Task<bool> ChooseRewardAsync(int gold, int experience)
   {
     _choice = new TaskCompletionSource<bool>();
 

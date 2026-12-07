@@ -14,8 +14,7 @@ public partial class AdventureMap : Node
   {
     _ground = GetParent().GetNode<TileMapLayer>("Ground");
 
-    _playerResources = GetParent()
-        .GetNode<PlayerResources>("PlayerResources");
+    _playerResources = GetParent().GetNode<PlayerResources>("PlayerResources");
 
     SetupPathfinder();
     RegisterMapObjects();
@@ -38,10 +37,7 @@ public partial class AdventureMap : Node
       }
       else
       {
-        _pathfinder.SetPointWeightScale(
-            cell,
-            GetMovementCost(cell)
-        );
+        _pathfinder.SetPointWeightScale(cell, GetMovementCost(cell));
       }
     }
 
@@ -84,10 +80,7 @@ public partial class AdventureMap : Node
     if (tileData == null || !IsWalkable(cell))
       return int.MaxValue;
 
-    return Mathf.Max(
-        1,
-        tileData.GetCustomData("movement_cost").AsInt32()
-    );
+    return Mathf.Max(1, tileData.GetCustomData("movement_cost").AsInt32());
   }
   public int GetReachablePathIndex(Vector2I[] path, int movementPoints)
   {
@@ -120,40 +113,27 @@ public partial class AdventureMap : Node
       if (child is not MapObject mapObject)
         continue;
 
-      Vector2 localPosition = _ground.ToLocal(
-          mapObject.GlobalPosition
-      );
+      Vector2 localPosition = _ground.ToLocal(mapObject.GlobalPosition);
 
       Vector2I cell = _ground.LocalToMap(localPosition);
 
       if (!IsWalkable(cell))
       {
-        GD.PushError(
-            $"Object {mapObject.Name} is on an invalid cell {cell}"
-        );
-
+        GD.PushError($"Object {mapObject.Name} is on an invalid cell {cell}");
         continue;
       }
 
       if (!_mapObjects.TryAdd(cell, mapObject))
       {
-        GD.PushError(
-            $"Multiple map objects on cell {cell}: {mapObject.Name}"
-        );
-
+        GD.PushError($"Multiple map objects on cell {cell}: {mapObject.Name}");
         continue;
       }
 
-      mapObject.GlobalPosition = _ground.ToGlobal(
-          _ground.MapToLocal(cell)
-      );
+      mapObject.GlobalPosition = _ground.ToGlobal(_ground.MapToLocal(cell));
     }
   }
 
-  public async Task<bool> InteractWithCellAsync(
-    Vector2I cell,
-    Hero hero
-)
+  public async Task<bool> InteractWithCellAsync(Vector2I cell, Hero hero)
   {
     if (!_mapObjects.TryGetValue(cell, out MapObject mapObject))
       return false;

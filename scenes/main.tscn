@@ -1,25 +1,24 @@
 [gd_scene format=4 uid="uid://dbbhqqvbj15fq"]
 
-[ext_resource type="Script" uid="uid://cto3acrouidje" path="res://Main.cs" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://m8rumcnh74lq" path="res://Hero.tscn" id="2_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://8d7lo4axk662" path="res://grass.png" id="2_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://ssh4uj8rhw1t" path="res://water.png" id="3_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://lwbocn540j67" path="res://send.png" id="4_272bh"]
-[ext_resource type="Script" uid="uid://bs5rrhcdcawfg" path="res://PathPreview.cs" id="5_7mycd"]
-[ext_resource type="Script" uid="uid://bt5yqxsqqbp1t" path="res://AdventureMap.cs" id="5_lquwl"]
-[ext_resource type="Script" uid="uid://bqiqoxus5r0kt" path="res://TurnManager.cs" id="8_5vw27"]
-[ext_resource type="Script" uid="uid://cintaqbgdb14y" path="res://PlayerResources.cs" id="9_efxa6"]
-[ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://HUD.cs" id="9_kek77"]
-[ext_resource type="PackedScene" uid="uid://ciknp5oh84nt7" path="res://GoldPile.tscn" id="10_4c57u"]
-[ext_resource type="Script" uid="uid://bwjqjhwsfhf07" path="res://RewardDialog.cs" id="11_82xsv"]
-[ext_resource type="PackedScene" uid="uid://dvfadfwktkfwp" path="res://ResourcePile.tscn" id="12_dg77c"]
+[ext_resource type="Script" uid="uid://cto3acrouidje" path="res://src/Main.cs" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://m8rumcnh74lq" path="res://scenes/Hero.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://8d7lo4axk662" path="res://assets/terrain/grass.png" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://ssh4uj8rhw1t" path="res://assets/terrain/water.png" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://lwbocn540j67" path="res://assets/terrain/send.png" id="4_272bh"]
+[ext_resource type="Script" uid="uid://bs5rrhcdcawfg" path="res://src/PathPreview.cs" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://bt5yqxsqqbp1t" path="res://src/AdventureMap.cs" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://bqiqoxus5r0kt" path="res://src/TurnManager.cs" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://cintaqbgdb14y" path="res://src/PlayerResources.cs" id="9_efxa6"]
+[ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://src/HUD.cs" id="9_kek77"]
+[ext_resource type="Script" uid="uid://bwjqjhwsfhf07" path="res://src/RewardDialog.cs" id="11_82xsv"]
+[ext_resource type="PackedScene" uid="uid://dvfadfwktkfwp" path="res://scenes/ResourcePile.tscn" id="12_dg77c"]
 [ext_resource type="Texture2D" uid="uid://d2h0te86qc552" path="res://assets/resources/gold.png" id="13_w48qg"]
 [ext_resource type="Texture2D" uid="uid://duhvcfc6d6sdx" path="res://assets/resources/ore.png" id="14_vivmo"]
 [ext_resource type="Texture2D" uid="uid://bbiesbd5j2ce0" path="res://assets/resources/wood.png" id="15_wood"]
-[ext_resource type="PackedScene" uid="uid://bdytqn802psii" path="res://Mine.tscn" id="16_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bdytqn802psii" path="res://scenes/Mine.tscn" id="16_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://botssh33tfxg" path="res://assets/buildings/sawmillpng.png" id="17_074og"]
 [ext_resource type="Texture2D" uid="uid://cpa731kbwix55" path="res://assets/buildings/ore_mine.png" id="18_cegan"]
-[ext_resource type="PackedScene" uid="uid://cgrhpsegafd7h" path="res://TreasureChest.tscn" id="20_getpj"]
+[ext_resource type="PackedScene" uid="uid://cgrhpsegafd7h" path="res://scenes/TreasureChest.tscn" id="20_getpj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -128,23 +127,18 @@ script = ExtResource("11_82xsv")
 
 [node name="MapObjects" type="Node2D" parent="." unique_id=1024591314]
 
-[node name="GoldPile" parent="MapObjects" unique_id=321338818 instance=ExtResource("10_4c57u")]
-position = Vector2(9, -19)
-
-[node name="GoldPile2" parent="MapObjects" unique_id=1190016750 instance=ExtResource("10_4c57u")]
-position = Vector2(94, -34)
-Amount = 1000
-
-[node name="GoldPile3" parent="MapObjects" unique_id=250903955 instance=ExtResource("10_4c57u")]
-position = Vector2(-114, -19)
-Amount = 700
-
 [node name="GoldResource" parent="MapObjects" unique_id=1550550249 instance=ExtResource("12_dg77c")]
 position = Vector2(-47, 89)
 Icon = ExtResource("13_w48qg")
 
 [node name="WoodResource" parent="MapObjects" unique_id=1275668986 instance=ExtResource("12_dg77c")]
 position = Vector2(44, -105)
+Type = 1
+Amount = 2
+Icon = ExtResource("15_wood")
+
+[node name="WoodResource2" parent="MapObjects" unique_id=74010692 instance=ExtResource("12_dg77c")]
+position = Vector2(87, -36)
 Type = 1
 Amount = 2
 Icon = ExtResource("15_wood")
@@ -167,7 +161,7 @@ Icon = ExtResource("17_074og")
 _turnManager = NodePath("../../TurnManager")
 
 [node name="OreMine" parent="MapObjects" unique_id=694791063 node_paths=PackedStringArray("_turnManager") instance=ExtResource("16_2cqfq")]
-position = Vector2(14, -123)
+position = Vector2(-13, -127)
 Type = 2
 DailyIncome = 2
 Icon = ExtResource("18_cegan")

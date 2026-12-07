@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ssh4uj8rhw1t"
-path="res://.godot/imported/water.png-7f2497dcc8f582a6653e5106ce5ecbe3.ctex"
+uid="uid://lwbocn540j67"
+path="res://.godot/imported/send.png-6824b5512d3a093bf8584616bfacc65d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://water.png"
-dest_files=["res://.godot/imported/water.png-7f2497dcc8f582a6653e5106ce5ecbe3.ctex"]
+source_file="res://assets/terrain/send.png"
+dest_files=["res://.godot/imported/send.png-6824b5512d3a093bf8584616bfacc65d.ctex"]
 
 [params]
 

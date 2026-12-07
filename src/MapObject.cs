@@ -5,8 +5,5 @@ public abstract partial class MapObject : Node2D
 {
   public virtual bool RequiresStop => false;
   
-  public abstract Task InteractAsync(
-      PlayerResources resources,
-      Hero hero
-  );
+  public abstract Task InteractAsync(PlayerResources resources, Hero hero);
 }

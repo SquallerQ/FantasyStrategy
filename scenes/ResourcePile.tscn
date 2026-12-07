@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dvfadfwktkfwp"]
+
+[ext_resource type="Script" uid="uid://b10xmat8qjg0g" path="res://src/ResourcePile.cs" id="1_fxjrb"]
+[ext_resource type="Texture2D" uid="uid://d2h0te86qc552" path="res://assets/resources/gold.png" id="2_ce2r1"]
+
+[node name="ResourcePile" type="Node2D" unique_id=1550550249]
+script = ExtResource("1_fxjrb")
+Icon = ExtResource("2_ce2r1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=260427811]

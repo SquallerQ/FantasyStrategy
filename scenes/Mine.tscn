@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdytqn802psii"]
 
-[ext_resource type="Script" uid="uid://dbd0h3b4ksuol" path="res://Mine.cs" id="1_7ql7s"]
+[ext_resource type="Script" uid="uid://dbd0h3b4ksuol" path="res://src/Mine.cs" id="1_7ql7s"]
 [ext_resource type="Texture2D" uid="uid://i51g2ql6pesl" path="res://assets/buildings/gold_mine.png" id="2_ir2nd"]
 [ext_resource type="Texture2D" uid="uid://d2hvf516cedlw" path="res://assets/buildings/flag_blue.png.png" id="3_dtnmp"]
 

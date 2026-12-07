@@ -1,4 +1,3 @@
-
 using Godot;
 using System.Threading.Tasks;
 
@@ -17,17 +16,11 @@ public partial class TreasureChest : MapObject
 
   public override async Task InteractAsync(PlayerResources resources, Hero hero)
   {
-    bool chooseGold = await _rewardDialog.ChooseRewardAsync(
-        GoldReward,
-        ExperienceReward
-    );
+    bool chooseGold = await _rewardDialog.ChooseRewardAsync(GoldReward, ExperienceReward);
 
     if (chooseGold)
     {
-      resources.AddResource(
-          ResourceType.Gold,
-          GoldReward
-      );
+      resources.AddResource(ResourceType.Gold, GoldReward);
     }
     else
     {
