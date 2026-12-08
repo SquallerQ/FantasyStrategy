@@ -12,12 +12,12 @@
 [ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://src/HUD.cs" id="9_kek77"]
 [ext_resource type="Script" uid="uid://bwjqjhwsfhf07" path="res://src/RewardDialog.cs" id="11_82xsv"]
 [ext_resource type="PackedScene" uid="uid://dvfadfwktkfwp" path="res://scenes/ResourcePile.tscn" id="12_dg77c"]
-[ext_resource type="Texture2D" uid="uid://d2h0te86qc552" path="res://assets/resources/gold.png" id="13_w48qg"]
 [ext_resource type="Texture2D" uid="uid://duhvcfc6d6sdx" path="res://assets/resources/ore.png" id="14_vivmo"]
 [ext_resource type="Texture2D" uid="uid://bbiesbd5j2ce0" path="res://assets/resources/wood.png" id="15_wood"]
 [ext_resource type="PackedScene" uid="uid://bdytqn802psii" path="res://scenes/Mine.tscn" id="16_2cqfq"]
 [ext_resource type="Texture2D" uid="uid://botssh33tfxg" path="res://assets/buildings/sawmillpng.png" id="17_074og"]
 [ext_resource type="Texture2D" uid="uid://cpa731kbwix55" path="res://assets/buildings/ore_mine.png" id="18_cegan"]
+[ext_resource type="PackedScene" uid="uid://cxsewsd6levqk" path="res://scenes/Obstacle.tscn" id="19_0ld40"]
 [ext_resource type="PackedScene" uid="uid://cgrhpsegafd7h" path="res://scenes/TreasureChest.tscn" id="20_getpj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
@@ -129,7 +129,6 @@ script = ExtResource("11_82xsv")
 
 [node name="GoldResource" parent="MapObjects" unique_id=1550550249 instance=ExtResource("12_dg77c")]
 position = Vector2(-47, 89)
-Icon = ExtResource("13_w48qg")
 
 [node name="WoodResource" parent="MapObjects" unique_id=1275668986 instance=ExtResource("12_dg77c")]
 position = Vector2(44, -105)
@@ -174,3 +173,15 @@ _rewardDialog = NodePath("../../HUD/RewardDialog")
 [node name="TreasureChest2" parent="MapObjects" unique_id=1068442281 node_paths=PackedStringArray("_rewardDialog") instance=ExtResource("20_getpj")]
 position = Vector2(-133, 44)
 _rewardDialog = NodePath("../../HUD/RewardDialog")
+
+[node name="Tree" parent="MapObjects" unique_id=2047135447 instance=ExtResource("19_0ld40")]
+position = Vector2(57, 103)
+
+[node name="Tree2" parent="MapObjects" unique_id=50995637 instance=ExtResource("19_0ld40")]
+position = Vector2(26, 103)
+
+[node name="Tree3" parent="MapObjects" unique_id=907664800 instance=ExtResource("19_0ld40")]
+position = Vector2(-5, 103)
+
+[node name="Tree4" parent="MapObjects" unique_id=1727976108 instance=ExtResource("19_0ld40")]
+position = Vector2(-111, 110)

@@ -31,7 +31,7 @@ public partial class AdventureMap : Node
 
     foreach (Vector2I cell in _ground.GetUsedCells())
     {
-      if (!IsWalkable(cell))
+      if (!IsTerrainWalkable(cell))
       {
         _pathfinder.SetPointSolid(cell, true);
       }
@@ -55,7 +55,7 @@ public partial class AdventureMap : Node
     }
   }
 
-  public bool IsWalkable(Vector2I cell)
+  private bool IsTerrainWalkable(Vector2I cell)
   {
     TileData tileData = _ground.GetCellTileData(cell);
 
@@ -63,6 +63,19 @@ public partial class AdventureMap : Node
       return false;
 
     return tileData.GetCustomData("walkable").AsBool();
+  }
+  public bool IsWalkable(Vector2I cell)
+  {
+    if (!IsTerrainWalkable(cell))
+      return false;
+
+    if (_mapObjects.TryGetValue(cell, out MapObject mapObject))
+    {
+      if (mapObject.BlocksMovement)
+        return false;
+    }
+
+    return true;
   }
 
   public Vector2I[] FindPath(Vector2I startCell, Vector2I targetCell)
@@ -77,7 +90,7 @@ public partial class AdventureMap : Node
   {
     TileData tileData = _ground.GetCellTileData(cell);
 
-    if (tileData == null || !IsWalkable(cell))
+    if (tileData == null || !IsTerrainWalkable(cell))
       return int.MaxValue;
 
     return Mathf.Max(1, tileData.GetCustomData("movement_cost").AsInt32());
@@ -117,7 +130,7 @@ public partial class AdventureMap : Node
 
       Vector2I cell = _ground.LocalToMap(localPosition);
 
-      if (!IsWalkable(cell))
+      if (!IsTerrainWalkable(cell))
       {
         GD.PushError($"Object {mapObject.Name} is on an invalid cell {cell}");
         continue;
@@ -130,9 +143,16 @@ public partial class AdventureMap : Node
       }
 
       mapObject.GlobalPosition = _ground.ToGlobal(_ground.MapToLocal(cell));
+      UpdateCellWalkability(cell);
     }
   }
 
+  private void UpdateCellWalkability(Vector2I cell)
+  {
+    bool walkable = IsWalkable(cell);
+
+    _pathfinder.SetPointSolid(cell, !walkable);
+  }
   public async Task<bool> InteractWithCellAsync(Vector2I cell, Hero hero)
   {
     if (!_mapObjects.TryGetValue(cell, out MapObject mapObject))
@@ -145,6 +165,7 @@ public partial class AdventureMap : Node
     if (mapObject.IsQueuedForDeletion())
     {
       _mapObjects.Remove(cell);
+      UpdateCellWalkability(cell);
     }
 
     return requiresStop;
