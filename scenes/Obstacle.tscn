@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cxsewsd6levqk"]
 
 [ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/Obstacle.cs" id="1_qf6v3"]
-[ext_resource type="Texture2D" uid="uid://v7mxokauyl3s" path="res://assets/obstacles/tree.png" id="2_lf1j4"]
+[ext_resource type="Texture2D" uid="uid://c7fwljnidcub4" path="res://assets/obstacles/spruce_01.png" id="2_qf6v3"]
 
 [node name="Obstacle" type="Node2D" unique_id=2047135447]
 script = ExtResource("1_qf6v3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=678975127]
-texture = ExtResource("2_lf1j4")
+position = Vector2(1.5, 1.5)
+texture = ExtResource("2_qf6v3")
+offset = Vector2(0, -32)
