@@ -8,6 +8,7 @@ public partial class AdventureMap : Node
   private TileMapLayer _ground;
   private AStarGrid2D _pathfinder;
   private readonly Dictionary<Vector2I, MapObject> _mapObjects = new();
+  private readonly Dictionary<Vector2I, MapObject> _interactionPoints = new();
   private PlayerResources _playerResources;
 
   public override void _Ready()
@@ -72,11 +73,14 @@ public partial class AdventureMap : Node
     if (_mapObjects.TryGetValue(cell, out MapObject mapObject))
     {
       if (mapObject.BlocksMovement)
-        return false;
+      {
+        bool isInteractionPoint = mapObject.HasInteraction && mapObject.InteractionCell == cell;
+        return isInteractionPoint;
+      }
     }
-
     return true;
   }
+
 
   public Vector2I[] FindPath(Vector2I startCell, Vector2I targetCell)
   {
@@ -128,21 +132,63 @@ public partial class AdventureMap : Node
 
       Vector2 localPosition = _ground.ToLocal(mapObject.GlobalPosition);
 
-      Vector2I cell = _ground.LocalToMap(localPosition);
+      Vector2I anchorCell = _ground.LocalToMap(localPosition);
 
+      RegisterMapObject(mapObject, anchorCell);
+    }
+  }
+
+
+  private void RegisterMapObject(MapObject mapObject, Vector2I anchorCell)
+  {
+    HashSet<Vector2I> occupiedCells = new();
+
+    foreach (Vector2I offset in mapObject.Footprint)
+    {
+      Vector2I cell = anchorCell + offset;
+      occupiedCells.Add(cell);
+    }
+
+    Vector2I interactionCell = anchorCell + mapObject.InteractionOffset;
+
+    HashSet<Vector2I> cellsToValidate = new HashSet<Vector2I>(occupiedCells);
+
+    if (mapObject.HasInteraction)
+    {
+      cellsToValidate.Add(interactionCell);
+    }
+
+    foreach (Vector2I cell in cellsToValidate)
+    {
       if (!IsTerrainWalkable(cell))
       {
-        GD.PushError($"Object {mapObject.Name} is on an invalid cell {cell}");
-        continue;
+        GD.PushError($"Invalid cell {cell} for {mapObject.Name}");
+        return;
       }
 
-      if (!_mapObjects.TryAdd(cell, mapObject))
+      if (_mapObjects.ContainsKey(cell) || _interactionPoints.ContainsKey(cell))
       {
-        GD.PushError($"Multiple map objects on cell {cell}: {mapObject.Name}");
-        continue;
+        GD.PushError($"Cell {cell} is already occupied");
+        return;
       }
+    }
 
-      mapObject.GlobalPosition = _ground.ToGlobal(_ground.MapToLocal(cell));
+    mapObject.AnchorCell = anchorCell;
+
+    foreach (Vector2I cell in occupiedCells)
+    {
+      _mapObjects.Add(cell, mapObject);
+    }
+
+    if (mapObject.HasInteraction)
+    {
+      _interactionPoints.Add(interactionCell, mapObject);
+    }
+
+    mapObject.GlobalPosition = _ground.ToGlobal(_ground.MapToLocal(anchorCell));
+
+    foreach (Vector2I cell in cellsToValidate)
+    {
       UpdateCellWalkability(cell);
     }
   }
@@ -155,8 +201,10 @@ public partial class AdventureMap : Node
   }
   public async Task<bool> InteractWithCellAsync(Vector2I cell, Hero hero)
   {
-    if (!_mapObjects.TryGetValue(cell, out MapObject mapObject))
+    if (!_interactionPoints.TryGetValue(cell, out MapObject mapObject))
+    {
       return false;
+    }
 
     bool requiresStop = mapObject.RequiresStop;
 
@@ -164,10 +212,35 @@ public partial class AdventureMap : Node
 
     if (mapObject.IsQueuedForDeletion())
     {
-      _mapObjects.Remove(cell);
-      UpdateCellWalkability(cell);
+      UnregisterMapObject(mapObject);
     }
 
     return requiresStop;
+  }
+
+  private void UnregisterMapObject(MapObject mapObject)
+  {
+    HashSet<Vector2I> occupiedCells = new();
+
+    foreach (Vector2I offset in mapObject.Footprint)
+    {
+      occupiedCells.Add(mapObject.AnchorCell + offset);
+    }
+
+    foreach (Vector2I cell in occupiedCells)
+    {
+      _mapObjects.Remove(cell);
+    }
+
+    if (mapObject.HasInteraction)
+    {
+      _interactionPoints.Remove(mapObject.InteractionCell);
+      occupiedCells.Add(mapObject.InteractionCell);
+    }
+
+    foreach (Vector2I cell in occupiedCells)
+    {
+      UpdateCellWalkability(cell);
+    }
   }
 }

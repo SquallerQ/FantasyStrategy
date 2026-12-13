@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dj1vi3fwcenup"]
+
+[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/Obstacle.cs" id="1_jh56m"]
+[ext_resource type="Texture2D" uid="uid://byvaj2sffb6ym" path="res://assets/obstacles/spruce_03.png" id="2_jh56m"]
+
+[node name="Spruce_03" type="Node2D" unique_id=2047135447]
+script = ExtResource("1_jh56m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=678975127]
+position = Vector2(1.5, 1.5)
+texture = ExtResource("2_jh56m")
+offset = Vector2(0, -32)

@@ -19,6 +19,8 @@ public partial class Mine : MapObject
   private Sprite2D _flag;
 
   public bool IsCaptured => _owner != null;
+  public override bool BlocksMovement => true;
+  public override bool RequiresStop => true;
 
   public override void _Ready()
   {
