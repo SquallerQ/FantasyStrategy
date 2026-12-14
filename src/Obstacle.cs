@@ -1,4 +1,3 @@
-using Godot;
 using System.Threading.Tasks;
 
 public partial class Obstacle : MapObject

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UnitDefinition" format=3 uid="uid://cl1cocsunc6ha"]
+
+[ext_resource type="Script" uid="uid://t6o3f1tw5o18" path="res://src/UnitDefinition.cs" id="1_ovpty"]
+
+[resource]
+script = ExtResource("1_ovpty")
+Id = "archer"
+DisplayName = "Archer"
+MaxHealth = 10
+Attack = 6
+Defense = 3
+MinDamage = 2
+MaxDamage = 4
+Speed = 6
+metadata/_custom_type_script = "uid://t6o3f1tw5o18"

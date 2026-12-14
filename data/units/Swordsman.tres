@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnitDefinition" format=3 uid="uid://bxwhe1iilp6fd"]
+
+[ext_resource type="Script" uid="uid://t6o3f1tw5o18" path="res://src/UnitDefinition.cs" id="1_eyu0j"]
+
+[resource]
+script = ExtResource("1_eyu0j")
+Id = "peasant"
+DisplayName = "Peasant"
+MaxHealth = 5
+Attack = 2
+Defense = 2
+MaxDamage = 2
+Speed = 4
+metadata/_custom_type_script = "uid://t6o3f1tw5o18"
