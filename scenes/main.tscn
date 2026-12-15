@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://cgrhpsegafd7h" path="res://scenes/TreasureChest.tscn" id="20_getpj"]
 [ext_resource type="PackedScene" uid="uid://bpxwkghml51bp" path="res://scenes/Spruce_02.tscn" id="22_jscy8"]
 [ext_resource type="PackedScene" uid="uid://dj1vi3fwcenup" path="res://scenes/Spruce_03.tscn" id="23_pm3ni"]
+[ext_resource type="PackedScene" uid="uid://dgs2a8004enpe" path="res://scenes/Spruce_04.tscn" id="24_y6deb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -635,3 +636,15 @@ position = Vector2(-17, 242)
 
 [node name="Spruce5" parent="MapObjects" unique_id=1011321947 instance=ExtResource("23_pm3ni")]
 position = Vector2(288, 251)
+
+[node name="Spruce_04_1" parent="MapObjects" unique_id=93679226 instance=ExtResource("24_y6deb")]
+position = Vector2(-185, 271)
+
+[node name="Spruce_04_2" parent="MapObjects" unique_id=419523274 instance=ExtResource("24_y6deb")]
+position = Vector2(-123, 274)
+
+[node name="Spruce_04_3" parent="MapObjects" unique_id=2081861986 instance=ExtResource("24_y6deb")]
+position = Vector2(357, 220)
+
+[node name="Spruce_04_4" parent="MapObjects" unique_id=1682366128 instance=ExtResource("24_y6deb")]
+position = Vector2(244, 207)
