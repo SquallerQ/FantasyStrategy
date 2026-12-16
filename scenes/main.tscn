@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bt5yqxsqqbp1t" path="res://src/AdventureMap.cs" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://pvfqy1mgx014" path="res://assets/terrain/grass/grass_02.png" id="6_yc10j"]
 [ext_resource type="Script" uid="uid://bqiqoxus5r0kt" path="res://src/TurnManager.cs" id="8_5vw27"]
+[ext_resource type="Resource" uid="uid://cl7viag6tyamh" path="res://data/armies/StartingArmy.tres" id="8_og1vs"]
 [ext_resource type="Script" uid="uid://cintaqbgdb14y" path="res://src/PlayerResources.cs" id="9_efxa6"]
 [ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://src/HUD.cs" id="9_kek77"]
 [ext_resource type="Script" uid="uid://bwjqjhwsfhf07" path="res://src/RewardDialog.cs" id="11_82xsv"]
@@ -460,6 +461,7 @@ tile_set = SubResource("TileSet_4kxuq")
 [node name="Hero" parent="." unique_id=1293491009 instance=ExtResource("2_0xm2m")]
 z_index = 2
 position = Vector2(27, 14)
+_startingArmy = ExtResource("8_og1vs")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=144355407]
 

@@ -40,6 +40,10 @@ public partial class Hero : Node2D
 
   public int Experience { get; private set; } = 0;
 
+  [Export]
+  private ArmyDefinition _startingArmy;
+  public Army Army { get; private set; }
+
   public override void _Ready()
   {
     _movementPoints = _maxMovementPoints;
@@ -58,6 +62,8 @@ public partial class Hero : Node2D
     _turnManager = GetParent().GetNode<TurnManager>("TurnManager");
 
     _turnManager.DayChanged += OnDayChanged;
+
+    Army = new Army(_startingArmy);
   }
 
 
