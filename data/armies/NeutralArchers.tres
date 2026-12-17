@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ArmyDefinition" format=3 uid="uid://x7qeinqvscbc"]
+
+[ext_resource type="Script" uid="uid://mffd5twui5di" path="res://src/UnitStack.cs" id="1_jwut5"]
+[ext_resource type="Script" uid="uid://qlqjjlnswmj7" path="res://src/ArmyDefinition.cs" id="2_c57dj"]
+[ext_resource type="Resource" uid="uid://lyncg2b33ylc" path="res://data/units/Archer.tres" id="2_h7xxr"]
+
+[sub_resource type="Resource" id="Resource_87y5l"]
+script = ExtResource("1_jwut5")
+Definition = ExtResource("2_h7xxr")
+Count = 35
+metadata/_custom_type_script = "uid://mffd5twui5di"
+
+[resource]
+script = ExtResource("2_c57dj")
+Stacks = Array[ExtResource("1_jwut5")]([SubResource("Resource_87y5l")])
+metadata/_custom_type_script = "uid://qlqjjlnswmj7"

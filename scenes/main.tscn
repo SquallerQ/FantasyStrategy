@@ -25,6 +25,10 @@
 [ext_resource type="PackedScene" uid="uid://bpxwkghml51bp" path="res://scenes/Spruce_02.tscn" id="22_jscy8"]
 [ext_resource type="PackedScene" uid="uid://dj1vi3fwcenup" path="res://scenes/Spruce_03.tscn" id="23_pm3ni"]
 [ext_resource type="PackedScene" uid="uid://dgs2a8004enpe" path="res://scenes/Spruce_04.tscn" id="24_y6deb"]
+[ext_resource type="PackedScene" uid="uid://dq6qxakygybq1" path="res://scenes/NeutralArmy.tscn" id="26_2wyq8"]
+[ext_resource type="Resource" uid="uid://c1biihn5inn3n" path="res://data/armies/NeutralSwordsmen.tres" id="27_2f3dj"]
+[ext_resource type="Texture2D" uid="uid://bfx5oqc0c5mjt" path="res://assets/units/swordsman.png" id="28_yq6so"]
+[ext_resource type="Resource" uid="uid://x7qeinqvscbc" path="res://data/armies/NeutralArchers.tres" id="29_yq6so"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -649,4 +653,14 @@ position = Vector2(-123, 274)
 position = Vector2(357, 220)
 
 [node name="Spruce_04_4" parent="MapObjects" unique_id=1682366128 instance=ExtResource("24_y6deb")]
-position = Vector2(244, 207)
+position = Vector2(247, 207)
+
+[node name="NeutralSwordsmen" parent="MapObjects" unique_id=226596116 instance=ExtResource("26_2wyq8")]
+position = Vector2(36, 285)
+_startingArmy = ExtResource("27_2f3dj")
+_icon = ExtResource("28_yq6so")
+
+[node name="NeutralArchers" parent="MapObjects" unique_id=1743476296 instance=ExtResource("26_2wyq8")]
+position = Vector2(-241, 268)
+_startingArmy = ExtResource("29_yq6so")
+_icon = ExtResource("28_yq6so")
