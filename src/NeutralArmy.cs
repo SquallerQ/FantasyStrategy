@@ -39,6 +39,10 @@ public partial class NeutralArmy : MapObject
 
   public override Task InteractAsync(PlayerResources resources, Hero hero)
   {
+    GD.Print($"Battle requested: {hero.Name} vs {Name}");
+    GD.Print($"Attacker units: {hero.Army.GetTotalUnitCount()}");
+    GD.Print($"Defender units: {Army.GetTotalUnitCount()}");
+
     return Task.CompletedTask;
   }
 }
