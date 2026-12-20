@@ -28,7 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://dq6qxakygybq1" path="res://scenes/NeutralArmy.tscn" id="26_2wyq8"]
 [ext_resource type="Resource" uid="uid://c1biihn5inn3n" path="res://data/armies/NeutralSwordsmen.tres" id="27_2f3dj"]
 [ext_resource type="Texture2D" uid="uid://bfx5oqc0c5mjt" path="res://assets/units/swordsman.png" id="28_yq6so"]
-[ext_resource type="Resource" uid="uid://x7qeinqvscbc" path="res://data/armies/NeutralArchers.tres" id="29_yq6so"]
+[ext_resource type="PackedScene" uid="uid://57l1sx1p0ig5" path="res://scenes/Shieldbearer.tscn" id="29_yq6so"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -662,5 +662,8 @@ _icon = ExtResource("28_yq6so")
 
 [node name="NeutralArchers" parent="MapObjects" unique_id=1743476296 instance=ExtResource("26_2wyq8")]
 position = Vector2(-241, 268)
-_startingArmy = ExtResource("29_yq6so")
+_startingArmy = ExtResource("27_2f3dj")
 _icon = ExtResource("28_yq6so")
+
+[node name="Shieldbearer_01" parent="MapObjects" unique_id=1596133289 instance=ExtResource("29_yq6so")]
+position = Vector2(215, -11)
