@@ -7,6 +7,7 @@
 script = ExtResource("1_jc0p7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=678975127]
+texture_filter = 1
 position = Vector2(1.5, 1.5)
 texture = ExtResource("2_jc0p7")
 offset = Vector2(0, -32)

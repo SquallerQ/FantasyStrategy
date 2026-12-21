@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://biigswinbkws1"]
+
+[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/Obstacle.cs" id="1_p36y8"]
+[ext_resource type="Texture2D" uid="uid://ddusf0w5rodgs" path="res://assets/units/shieldbearer_v2_Lanczos3_UnsharpMask_40px.png" id="2_p36y8"]
+
+[node name="Spruce" type="Node2D" unique_id=2047135447]
+script = ExtResource("1_p36y8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=678975127]
+texture_filter = 1
+position = Vector2(1.5, 1.5)
+texture = ExtResource("2_p36y8")
+offset = Vector2(0, -32)
