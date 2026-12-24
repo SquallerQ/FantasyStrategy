@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c57dbt4lsia3q"]
+
+[ext_resource type="Script" uid="uid://dbd0h3b4ksuol" path="res://src/Mine.cs" id="1_jsc8n"]
+[ext_resource type="Texture2D" uid="uid://dnhjxm6xxgqb4" path="res://assets/buildings/sawmill_08.png" id="2_jsc8n"]
+[ext_resource type="Texture2D" uid="uid://d2hvf516cedlw" path="res://assets/buildings/flag_blue.png.png" id="3_h0wm3"]
+
+[node name="Sawmill" type="Node2D" unique_id=1109838148]
+script = ExtResource("1_jsc8n")
+Type = 1
+DailyIncome = 2
+Icon = ExtResource("2_jsc8n")
+Footprint = Array[Vector2i]([Vector2i(-1, -2), Vector2i(0, -2), Vector2i(1, -2), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1)])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=674233950]
+position = Vector2(0, -48)
+scale = Vector2(1.34375, 1.0217391)
+texture = ExtResource("2_jsc8n")
+
+[node name="Flag" type="Sprite2D" parent="." unique_id=533888264]
+visible = false
+z_index = 1
+position = Vector2(38, -78)
+scale = Vector2(0.31451613, 0.37184873)
+texture = ExtResource("3_h0wm3")
