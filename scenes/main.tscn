@@ -35,14 +35,27 @@
 [ext_resource type="PackedScene" uid="uid://dq6qxakygybq1" path="res://scenes/NeutralArmy.tscn" id="26_2wyq8"]
 [ext_resource type="Resource" uid="uid://c1biihn5inn3n" path="res://data/armies/NeutralSwordsmen.tres" id="27_2f3dj"]
 [ext_resource type="PackedScene" uid="uid://c57dbt4lsia3q" path="res://scenes/Sawmill_08.tscn" id="27_chjal"]
+[ext_resource type="PackedScene" uid="uid://33323u16udom" path="res://scenes/Sawmill_09.tscn" id="28_cjqg0"]
 [ext_resource type="Texture2D" uid="uid://bfx5oqc0c5mjt" path="res://assets/units/swordsman.png" id="28_yq6so"]
+[ext_resource type="PackedScene" uid="uid://dlssdsg4ogx5q" path="res://scenes/Sawmill_10.tscn" id="29_vchkt"]
 [ext_resource type="PackedScene" uid="uid://57l1sx1p0ig5" path="res://scenes/Shieldbearer.tscn" id="29_yq6so"]
 [ext_resource type="PackedScene" uid="uid://cetv3j3ccriqt" path="res://scenes/Shieldbearer2.tscn" id="30_qkpxi"]
+[ext_resource type="PackedScene" uid="uid://c2260x4o273wo" path="res://scenes/Sawmill_11.tscn" id="30_txyw0"]
 [ext_resource type="PackedScene" uid="uid://i84sjiojp0cd" path="res://scenes/Shieldbearer3.tscn" id="31_5q0nq"]
+[ext_resource type="PackedScene" uid="uid://d4hw7ug82v6pg" path="res://scenes/Sawmill_12.tscn" id="31_vc5cj"]
 [ext_resource type="PackedScene" uid="uid://biigswinbkws1" path="res://scenes/Shieldbearer4.tscn" id="32_dgi5k"]
+[ext_resource type="PackedScene" uid="uid://cs7krnk2of4g3" path="res://scenes/Sawmill_13.tscn" id="32_nvyfr"]
 [ext_resource type="PackedScene" uid="uid://oawiopbn015x" path="res://scenes/Boulder.tscn" id="33_5q0nq"]
+[ext_resource type="PackedScene" uid="uid://c0yh67c6eisgi" path="res://scenes/Sawmill_14_transp30.tscn" id="33_ty1g6"]
 [ext_resource type="PackedScene" uid="uid://sxn8riqv4wwp" path="res://scenes/Boulder_02.tscn" id="34_dgi5k"]
+[ext_resource type="PackedScene" uid="uid://bspet6u767cue" path="res://scenes/Sawmill_15_transp100.tscn" id="34_j2jfr"]
+[ext_resource type="PackedScene" uid="uid://bsh4ke8fggp7x" path="res://scenes/Sawmill_16_transp65.tscn" id="35_bjg73"]
 [ext_resource type="PackedScene" uid="uid://j6r8qf45k3w7" path="res://scenes/Boulder_03.tscn" id="35_j8jky"]
+[ext_resource type="PackedScene" uid="uid://bwxe5c7j668pj" path="res://scenes/Sawmill_17.tscn" id="36_bu4jf"]
+[ext_resource type="PackedScene" uid="uid://cbl7jcbgll5cv" path="res://scenes/Sawmill_18.tscn" id="37_dnhof"]
+[ext_resource type="PackedScene" uid="uid://c234h16efka7j" path="res://scenes/Sawmill_19_transp30.tscn" id="38_1v6qk"]
+[ext_resource type="PackedScene" uid="uid://xphvtko5bx6d" path="res://scenes/Sawmill_20_transp60.tscn" id="39_augu2"]
+[ext_resource type="PackedScene" uid="uid://vg7tpkuw5jyb" path="res://scenes/Sawmill_21_transp100.tscn" id="40_tm6hj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("2_1bvp3")
@@ -578,13 +591,14 @@ position = Vector2(-115, -122)
 Icon = ExtResource("17_074og")
 _turnManager = NodePath("../../TurnManager")
 
-[node name="Sawmill_01" parent="MapObjects" unique_id=751367520 instance=ExtResource("20_kmb1v")]
+[node name="Sawmill_01" parent="MapObjects" unique_id=751367520 node_paths=PackedStringArray("_turnManager") instance=ExtResource("20_kmb1v")]
 texture_filter = 1
 position = Vector2(-230, -121)
+_turnManager = NodePath("../../TurnManager")
 
 [node name="Sawmill_02" parent="MapObjects" unique_id=1712460862 instance=ExtResource("21_fuf3a")]
 texture_filter = 1
-position = Vector2(-209, 137)
+position = Vector2(-211, 122)
 
 [node name="Sawmill_03" parent="MapObjects" unique_id=1190985532 instance=ExtResource("22_pibwh")]
 texture_filter = 1
@@ -604,11 +618,57 @@ position = Vector2(-329, 163)
 
 [node name="Sawmill_07" parent="MapObjects" unique_id=1204590200 instance=ExtResource("26_2cjbq")]
 texture_filter = 1
-position = Vector2(-334, 254)
+position = Vector2(-338, 236)
 
 [node name="Sawmill_08" parent="MapObjects" unique_id=1732916370 instance=ExtResource("27_chjal")]
 texture_filter = 1
-position = Vector2(-194, 272)
+position = Vector2(-219, 180)
+
+[node name="Sawmill_09" parent="MapObjects" unique_id=879554111 node_paths=PackedStringArray("_turnManager") instance=ExtResource("28_cjqg0")]
+texture_filter = 1
+position = Vector2(-75, 281)
+_turnManager = NodePath("../../TurnManager")
+
+[node name="Sawmill_10" parent="MapObjects" unique_id=1584777951 instance=ExtResource("29_vchkt")]
+texture_filter = 1
+position = Vector2(-256, 4)
+
+[node name="Sawmill_11" parent="MapObjects" unique_id=9554698 instance=ExtResource("30_txyw0")]
+texture_filter = 1
+position = Vector2(-213, 244)
+
+[node name="Sawmill_12" parent="MapObjects" unique_id=1674863693 instance=ExtResource("31_vc5cj")]
+texture_filter = 1
+position = Vector2(-336, 292)
+
+[node name="Sawmill_13" parent="MapObjects" unique_id=1768562780 instance=ExtResource("32_nvyfr")]
+texture_filter = 1
+position = Vector2(-204, 299)
+
+[node name="Sawmill_14_transp30" parent="MapObjects" unique_id=1995480980 instance=ExtResource("33_ty1g6")]
+texture_filter = 1
+position = Vector2(80, 71)
+
+[node name="Sawmill_15_transp100" parent="MapObjects" unique_id=836509137 instance=ExtResource("34_j2jfr")]
+position = Vector2(47, 221)
+
+[node name="Sawmill_16_transp65" parent="MapObjects" unique_id=926595733 instance=ExtResource("35_bjg73")]
+position = Vector2(-61, -69)
+
+[node name="Sawmill_17" parent="MapObjects" unique_id=2145483145 instance=ExtResource("36_bu4jf")]
+position = Vector2(59, -31)
+
+[node name="Sawmill_18" parent="MapObjects" unique_id=1534655083 instance=ExtResource("37_dnhof")]
+position = Vector2(203, -148)
+
+[node name="Sawmill_19_transp30" parent="MapObjects" unique_id=1218378815 instance=ExtResource("38_1v6qk")]
+position = Vector2(52, -91)
+
+[node name="Sawmill_20_transp60" parent="MapObjects" unique_id=1550802341 instance=ExtResource("39_augu2")]
+position = Vector2(-274, -72)
+
+[node name="Sawmill_21_transp100" parent="MapObjects" unique_id=1831074897 instance=ExtResource("40_tm6hj")]
+position = Vector2(-90, 86)
 
 [node name="OreMine" parent="MapObjects" unique_id=694791063 node_paths=PackedStringArray("_turnManager") instance=ExtResource("16_2cqfq")]
 position = Vector2(-13, -127)
@@ -679,7 +739,7 @@ position = Vector2(196, 122)
 position = Vector2(86, 137)
 
 [node name="Spruce3" parent="MapObjects" unique_id=413787992 instance=ExtResource("23_pm3ni")]
-position = Vector2(-74, 240)
+position = Vector2(184, 186)
 
 [node name="Spruce4" parent="MapObjects" unique_id=380380734 instance=ExtResource("23_pm3ni")]
 position = Vector2(-17, 242)
