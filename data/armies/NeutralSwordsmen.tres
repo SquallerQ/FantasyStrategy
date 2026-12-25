@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ArmyDefinition" format=3 uid="uid://c1biihn5inn3n"]
 
-[ext_resource type="Script" uid="uid://mffd5twui5di" path="res://src/map_objects/army/UnitStack.cs" id="1_bpv4j"]
+[ext_resource type="Script" uid="uid://mffd5twui5di" path="res://src/army/UnitStack.cs" id="1_bpv4j"]
 [ext_resource type="Resource" uid="uid://csp42vwh26c07" path="res://data/armies/SwordsmanStack.tres" id="2_bqemt"]
-[ext_resource type="Script" uid="uid://qlqjjlnswmj7" path="res://src/map_objects/army/ArmyDefinition.cs" id="2_gqx6i"]
+[ext_resource type="Script" uid="uid://qlqjjlnswmj7" path="res://src/army/ArmyDefinition.cs" id="2_gqx6i"]
 
 [resource]
 script = ExtResource("2_gqx6i")

@@ -10,11 +10,13 @@
 [ext_resource type="Resource" uid="uid://cl7viag6tyamh" path="res://data/armies/StartingArmy.tres" id="8_kusa1"]
 [ext_resource type="Script" uid="uid://bt5yqxsqqbp1t" path="res://src/adventure_map/AdventureMap.cs" id="9_8vqdn"]
 [ext_resource type="Script" uid="uid://bs5rrhcdcawfg" path="res://src/adventure_map/PathPreview.cs" id="10_ktqk0"]
-[ext_resource type="Script" uid="uid://bqiqoxus5r0kt" path="res://src/map_objects/game_systems/TurnManager.cs" id="11_mu03c"]
-[ext_resource type="Script" uid="uid://cintaqbgdb14y" path="res://src/map_objects/game_systems/PlayerResources.cs" id="12_fn5ox"]
-[ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://src/map_objects/ui/HUD.cs" id="13_cmniv"]
-[ext_resource type="Script" uid="uid://bwjqjhwsfhf07" path="res://src/map_objects/ui/RewardDialog.cs" id="14_b3ywh"]
+[ext_resource type="Script" uid="uid://bqiqoxus5r0kt" path="res://src/game_systems/TurnManager.cs" id="11_mu03c"]
+[ext_resource type="Script" uid="uid://cintaqbgdb14y" path="res://src/game_systems/PlayerResources.cs" id="12_fn5ox"]
+[ext_resource type="Script" uid="uid://do3m3gb2loms" path="res://src/ui/HUD.cs" id="13_cmniv"]
+[ext_resource type="Script" uid="uid://bwjqjhwsfhf07" path="res://src/ui/RewardDialog.cs" id="14_b3ywh"]
+[ext_resource type="PackedScene" uid="uid://b0573msjlt5pf" path="res://src/ui/army/ArmyPanel.tscn" id="15_an5sh"]
 [ext_resource type="PackedScene" uid="uid://dvfadfwktkfwp" path="res://src/map_objects/resources/ResourcePile.tscn" id="15_q2moq"]
+[ext_resource type="Script" uid="uid://ditlptartofu4" path="res://src/ui/army/ArmyPanel.cs" id="16_16w0d"]
 [ext_resource type="Texture2D" uid="uid://bbiesbd5j2ce0" path="res://assets/resources/wood.png" id="16_c8pph"]
 [ext_resource type="Texture2D" uid="uid://duhvcfc6d6sdx" path="res://assets/resources/ore.png" id="17_u1r3f"]
 [ext_resource type="PackedScene" uid="uid://bdytqn802psii" path="res://src/map_objects/mines/Mine.tscn" id="18_fbqkx"]
@@ -555,10 +557,17 @@ text = "End Turn"
 layout_mode = 2
 text = "Experience: 0"
 
+[node name="ArmyButton" type="Button" parent="HUD/VBoxContainer" unique_id=1997179204]
+layout_mode = 2
+text = "Army"
+
 [node name="RewardDialog" type="AcceptDialog" parent="HUD" unique_id=1376087901]
 title = "Treasure Chest"
 size = Vector2i(360, 200)
 script = ExtResource("14_b3ywh")
+
+[node name="ArmyPanel" parent="HUD" unique_id=1520912642 instance=ExtResource("15_an5sh")]
+script = ExtResource("16_16w0d")
 
 [node name="MapObjects" type="Node2D" parent="." unique_id=1024591314]
 

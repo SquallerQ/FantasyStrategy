@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://b0573msjlt5pf"]
+
+[ext_resource type="PackedScene" uid="uid://px4w41iwhyta" path="res://src/ui/army/ArmySlot.tscn" id="1_gntd5"]
+
+[node name="ArmyPanel" type="Control" unique_id=1520912642]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1467223023]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=633477907]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -144.0
+offset_bottom = -77.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1801534750]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1205015697]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=367258266]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1222601282]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=893277017]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "	Hero Army"
+
+[node name="CloseButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1696020447]
+layout_mode = 2
+text = "Close"
+
+[node name="Slots" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=549273527]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Slot0" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=608192854 instance=ExtResource("1_gntd5")]
+layout_mode = 2
+
+[node name="Slot1" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=236566956 instance=ExtResource("1_gntd5")]
+layout_mode = 2
+
+[node name="Slot2" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=1584871371 instance=ExtResource("1_gntd5")]
+layout_mode = 2
+
+[node name="Slot3" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=143985106 instance=ExtResource("1_gntd5")]
+layout_mode = 2
+
+[node name="Slot4" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=1461074839 instance=ExtResource("1_gntd5")]
+layout_mode = 2
+
+[node name="Slot5" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=263798883 instance=ExtResource("1_gntd5")]
+layout_mode = 2
+
+[node name="Slot6" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=839328263 instance=ExtResource("1_gntd5")]
+layout_mode = 2
