@@ -1,30 +1,30 @@
 [gd_resource type="Resource" script_class="ArmyDefinition" format=3 uid="uid://cl7viag6tyamh"]
 
-[ext_resource type="Script" uid="uid://mffd5twui5di" path="res://src/UnitStack.cs" id="1_m7h7c"]
-[ext_resource type="Script" uid="uid://qlqjjlnswmj7" path="res://src/ArmyDefinition.cs" id="2_e0wms"]
+[ext_resource type="Script" uid="uid://mffd5twui5di" path="res://src/map_objects/army/UnitStack.cs" id="1_t8um7"]
 [ext_resource type="Resource" uid="uid://cl1cocsunc6ha" path="res://data/units/Peasant.tres" id="2_t8um7"]
 [ext_resource type="Resource" uid="uid://bxwhe1iilp6fd" path="res://data/units/Swordsman.tres" id="3_48sgl"]
 [ext_resource type="Resource" uid="uid://lyncg2b33ylc" path="res://data/units/Archer.tres" id="4_7fow3"]
+[ext_resource type="Script" uid="uid://qlqjjlnswmj7" path="res://src/map_objects/army/ArmyDefinition.cs" id="5_48sgl"]
 
 [sub_resource type="Resource" id="Resource_48sgl"]
-script = ExtResource("1_m7h7c")
+script = ExtResource("1_t8um7")
 Definition = ExtResource("2_t8um7")
 Count = 40
 metadata/_custom_type_script = "uid://mffd5twui5di"
 
 [sub_resource type="Resource" id="Resource_7fow3"]
-script = ExtResource("1_m7h7c")
+script = ExtResource("1_t8um7")
 Definition = ExtResource("3_48sgl")
 Count = 15
 metadata/_custom_type_script = "uid://mffd5twui5di"
 
 [sub_resource type="Resource" id="Resource_yic33"]
-script = ExtResource("1_m7h7c")
+script = ExtResource("1_t8um7")
 Definition = ExtResource("4_7fow3")
 Count = 20
 metadata/_custom_type_script = "uid://mffd5twui5di"
 
 [resource]
-script = ExtResource("2_e0wms")
-Stacks = Array[ExtResource("1_m7h7c")]([SubResource("Resource_48sgl"), SubResource("Resource_7fow3"), SubResource("Resource_yic33")])
+script = ExtResource("5_48sgl")
+Stacks = Array[ExtResource("1_t8um7")]([SubResource("Resource_48sgl"), SubResource("Resource_7fow3"), SubResource("Resource_yic33")])
 metadata/_custom_type_script = "uid://qlqjjlnswmj7"

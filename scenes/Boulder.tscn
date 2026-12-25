@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://oawiopbn015x"]
 
-[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/Obstacle.cs" id="1_i6t03"]
+[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/map_objects/obstacles/Obstacle.cs" id="1_i6t03"]
 [ext_resource type="Texture2D" uid="uid://djr1hmncm1i0n" path="res://assets/obstacles/granite_boulder_01.png" id="2_i6t03"]
 
-[node name="Obstacle" type="Node2D" unique_id=2047135447]
+[node name="Boulder" type="Node2D" unique_id=2047135447]
 script = ExtResource("1_i6t03")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=678975127]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://i84sjiojp0cd"]
 
-[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/Obstacle.cs" id="1_wrvcc"]
+[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/map_objects/obstacles/Obstacle.cs" id="1_wrvcc"]
 [ext_resource type="Texture2D" uid="uid://bqvv3g2qfavcc" path="res://assets/units/shieldbearer_v2_Lanczos3_40px.png" id="2_wrvcc"]
 
 [node name="Spruce" type="Node2D" unique_id=2047135447]

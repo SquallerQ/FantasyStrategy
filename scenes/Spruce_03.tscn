@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dj1vi3fwcenup"]
 
-[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/Obstacle.cs" id="1_jh56m"]
+[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/map_objects/obstacles/Obstacle.cs" id="1_jh56m"]
 [ext_resource type="Texture2D" uid="uid://byvaj2sffb6ym" path="res://assets/obstacles/spruce_03.png" id="2_jh56m"]
 
 [node name="Spruce_03" type="Node2D" unique_id=2047135447]

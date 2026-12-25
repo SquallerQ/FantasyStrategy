@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://j6r8qf45k3w7"]
 
-[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/Obstacle.cs" id="1_a041m"]
+[ext_resource type="Script" uid="uid://dlpdwmlmcq8n" path="res://src/map_objects/obstacles/Obstacle.cs" id="1_a041m"]
 [ext_resource type="Texture2D" uid="uid://dy07o5t3ymaka" path="res://assets/obstacles/granite_boulder_03_40px.png" id="2_a041m"]
 
 [node name="Obstacle" type="Node2D" unique_id=2047135447]
