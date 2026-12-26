@@ -1,4 +1,3 @@
-
 using Godot;
 
 public partial class ArmyPanel : Control
@@ -14,6 +13,10 @@ public partial class ArmyPanel : Control
     for (int i = 0; i < SlotCount; i++)
     {
       _slots[i] = slotsContainer.GetNode<ArmySlot>($"Slot{i}");
+
+      _slots[i].Initialize(i);
+
+      _slots[i].StackDropped += OnStackDropped;
     }
 
     _closeButton = GetNode<Button>("CenterContainer/PanelContainer/" + "MarginContainer/VBoxContainer/Header/CloseButton");
@@ -32,6 +35,27 @@ public partial class ArmyPanel : Control
   {
     Hide();
     _army = null;
+  }
+  private void OnStackDropped(int sourceIndex, int targetIndex)
+  {
+    if (_army == null)
+      return;
+
+    if (sourceIndex < 0 || sourceIndex >= SlotCount)
+      return;
+
+    if (targetIndex < 0 || targetIndex >= SlotCount)
+      return;
+
+    if (sourceIndex == targetIndex)
+      return;
+
+    if (_army.GetStack(sourceIndex) == null)
+      return;
+
+    _army.SwapStacks(sourceIndex, targetIndex);
+
+    Refresh();
   }
 
   public void Refresh()
@@ -61,5 +85,11 @@ public partial class ArmyPanel : Control
   {
     if (_closeButton != null)
       _closeButton.Pressed -= Close;
+
+    foreach (ArmySlot slot in _slots)
+    {
+      if (GodotObject.IsInstanceValid(slot))
+        slot.StackDropped -= OnStackDropped;
+    }
   }
 }
