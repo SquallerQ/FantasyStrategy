@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0573msjlt5pf"]
 
 [ext_resource type="PackedScene" uid="uid://px4w41iwhyta" path="res://src/ui/army/ArmySlot.tscn" id="1_gntd5"]
+[ext_resource type="PackedScene" uid="uid://cxt0uaqssq6er" path="res://src/ui/army/SplitStackDialog.tscn" id="2_3abic"]
 
 [node name="ArmyPanel" type="Control" unique_id=1520912642]
 layout_mode = 3
@@ -86,3 +87,5 @@ layout_mode = 2
 
 [node name="Slot6" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Slots" unique_id=839328263 instance=ExtResource("1_gntd5")]
 layout_mode = 2
+
+[node name="SplitStackDialog" parent="." unique_id=1494520908 instance=ExtResource("2_3abic")]

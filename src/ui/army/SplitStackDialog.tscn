@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cxt0uaqssq6er"]
+
+[ext_resource type="Script" uid="uid://3rd2wpk7puus" path="res://src/ui/army/SplitStackDialog.cs" id="1_rgml0"]
+
+[node name="SplitStackDialog" type="ConfirmationDialog" unique_id=1494520908]
+title = "Split Stack"
+size = Vector2i(380, 200)
+script = ExtResource("1_rgml0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1634228415]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 12
+
+[node name="UnitNameLabel" type="Label" parent="VBoxContainer" unique_id=2057371773]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Counts" type="HBoxContainer" parent="VBoxContainer" unique_id=1565753609]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SourceLabel" type="Label" parent="VBoxContainer/Counts" unique_id=924227268]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TargetLabel" type="Label" parent="VBoxContainer/Counts" unique_id=625112992]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AmountSlider" type="HSlider" parent="VBoxContainer" unique_id=1317681440]
+layout_mode = 2
+
+[node name="AmountSpinBox" type="SpinBox" parent="VBoxContainer" unique_id=1166728980]
+layout_mode = 2

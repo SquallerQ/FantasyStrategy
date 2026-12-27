@@ -91,4 +91,80 @@ public class Army
 
     return true;
   }
+  public bool CanMergeStacks(int sourceIndex, int targetIndex)
+  {
+    if (sourceIndex < 0 || sourceIndex >= MaxSlots)
+      return false;
+
+    if (targetIndex < 0 || targetIndex >= MaxSlots)
+      return false;
+
+    if (sourceIndex == targetIndex)
+      return false;
+
+    UnitStack source = _slots[sourceIndex];
+    UnitStack target = _slots[targetIndex];
+
+    if (source == null || target == null)
+      return false;
+
+    return source.Definition.Id == target.Definition.Id;
+  }
+
+  public bool MergeStacks(int sourceIndex, int targetIndex)
+  {
+    if (!CanMergeStacks(sourceIndex, targetIndex))
+      return false;
+
+    UnitStack source = _slots[sourceIndex];
+    UnitStack target = _slots[targetIndex];
+
+    target.Count += source.Count;
+
+    _slots[sourceIndex] = null;
+
+    return true;
+  }
+
+  public bool CanSplitStack(int sourceIndex, int targetIndex)
+  {
+    if (sourceIndex < 0 || sourceIndex >= MaxSlots)
+      return false;
+
+    if (targetIndex < 0 || targetIndex >= MaxSlots)
+      return false;
+
+    if (sourceIndex == targetIndex)
+      return false;
+
+    UnitStack source = _slots[sourceIndex];
+
+    if (source == null || source.Count < 2)
+      return false;
+
+    return _slots[targetIndex] == null;
+  }
+
+  public bool SplitStack(int sourceIndex, int targetIndex, int amount)
+  {
+    if (!CanSplitStack(sourceIndex, targetIndex))
+      return false;
+
+    UnitStack source = _slots[sourceIndex];
+
+    if (amount <= 0 || amount >= source.Count)
+      return false;
+
+    UnitStack newStack = new UnitStack
+    {
+      Definition = source.Definition,
+      Count = amount
+    };
+
+    source.Count -= amount;
+
+    _slots[targetIndex] = newStack;
+
+    return true;
+  }
 }
