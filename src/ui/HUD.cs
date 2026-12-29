@@ -19,6 +19,12 @@ public partial class HUD : CanvasLayer
   private Label _oreLabel;
 
   private Label _experienceLabel;
+  private Label _levelLabel;
+  private Label _attackLabel;
+  private Label _defenseLabel;
+  private Label _spellPowerLabel;
+  private Label _knowledgeLabel;
+  private ProgressBar _experienceBar;
 
   private Button _endTurnButton;
 
@@ -51,6 +57,18 @@ public partial class HUD : CanvasLayer
     _armyButton = GetNode<Button>("VBoxContainer/ArmyButton");
 
     _armyPanel = GetNode<ArmyPanel>("ArmyPanel");
+
+    _levelLabel = GetNode<Label>("VBoxContainer/LevelLabel");
+
+    _attackLabel = GetNode<Label>("VBoxContainer/AttackLabel");
+
+    _defenseLabel = GetNode<Label>("VBoxContainer/DefenseLabel");
+
+    _spellPowerLabel = GetNode<Label>("VBoxContainer/SpellPowerLabel");
+
+    _knowledgeLabel = GetNode<Label>("VBoxContainer/KnowledgeLabel");
+
+    _experienceBar = GetNode<ProgressBar>("VBoxContainer/ExperienceBar");
 
     _turnManager.DayChanged += UpdateDay;
 
@@ -89,11 +107,29 @@ public partial class HUD : CanvasLayer
     _woodLabel.Text = $"Wood: {_playerResources.GetAmount(ResourceType.Wood)}";
     _oreLabel.Text = $"Ore: {_playerResources.GetAmount(ResourceType.Ore)}";
   }
-
   private void UpdateExperience(int experience)
   {
-    _experienceLabel.Text = $"Experience: {experience}";
+    HeroStats stats = _hero.Stats;
+
+    _levelLabel.Text = $"Level: {stats.Level}";
+
+    _experienceLabel.Text = $"Experience: {experience}/{stats.NextLevelExperience}";
+
+    _attackLabel.Text = $"Attack: {stats.Attack}";
+
+    _defenseLabel.Text = $"Defense: {stats.Defense}";
+
+    _spellPowerLabel.Text = $"Spell Power: {stats.SpellPower}";
+
+    _knowledgeLabel.Text = $"Knowledge: {stats.Knowledge}";
+
+    _experienceBar.MinValue = stats.CurrentLevelExperience;
+
+    _experienceBar.MaxValue = stats.NextLevelExperience;
+
+    _experienceBar.Value = stats.Experience;
   }
+
 
   private void OnEndTurnPressed()
   {

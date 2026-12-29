@@ -37,7 +37,11 @@ public partial class Hero : Node2D
 
   public bool IsMoving => _isMoving;
 
-  public int Experience { get; private set; } = 0;
+  public HeroStats Stats { get; } = new HeroStats();
+
+  public int Experience => Stats.Experience;
+
+  public int Level => Stats.Level;
 
   public override void _Ready()
   {
@@ -72,12 +76,25 @@ public partial class Hero : Node2D
     if (amount <= 0)
       return;
 
-    Experience += amount;
+    int previousLevel = Stats.Level;
 
-    EmitSignal(SignalName.ExperienceChanged, Experience);
+    Stats.AddExperience(amount);
 
-    GD.Print($"Hero experience: {Experience}");
+    EmitSignal(SignalName.ExperienceChanged, Stats.Experience);
+
+    GD.Print($"Hero experience: {Stats.Experience}");
+
+    if (Stats.Level > previousLevel)
+    {
+      GD.Print($"Hero level: {Stats.Level}");
+
+      GD.Print($"Attack: {Stats.Attack}");
+      GD.Print($"Defense: {Stats.Defense}");
+      GD.Print($"Spell Power: {Stats.SpellPower}");
+      GD.Print($"Knowledge: {Stats.Knowledge}");
+    }
   }
+
 
   private void OnDayChanged(int day)
   {

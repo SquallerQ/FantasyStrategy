@@ -555,13 +555,37 @@ layout_mode = 2
 [node name="OreLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1444854301]
 layout_mode = 2
 
-[node name="EndTurnButton" type="Button" parent="HUD/VBoxContainer" unique_id=847246342]
+[node name="HSeparator" type="HSeparator" parent="HUD/VBoxContainer" unique_id=1782387646]
 layout_mode = 2
-text = "End Turn"
+
+[node name="LevelLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1864907032]
+layout_mode = 2
 
 [node name="ExperienceLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1968049280]
 layout_mode = 2
 text = "Experience: 0"
+
+[node name="ExperienceBar" type="ProgressBar" parent="HUD/VBoxContainer" unique_id=1477869842]
+custom_minimum_size = Vector2(180, 18)
+layout_mode = 2
+step = 1.0
+show_percentage = false
+
+[node name="AttackLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1367019005]
+layout_mode = 2
+
+[node name="DefenseLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1085759229]
+layout_mode = 2
+
+[node name="SpellPowerLabel" type="Label" parent="HUD/VBoxContainer" unique_id=2007142608]
+layout_mode = 2
+
+[node name="KnowledgeLabel" type="Label" parent="HUD/VBoxContainer" unique_id=1555368516]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="HUD/VBoxContainer" unique_id=847246342]
+layout_mode = 2
+text = "End Turn"
 
 [node name="ArmyButton" type="Button" parent="HUD/VBoxContainer" unique_id=1997179204]
 layout_mode = 2
@@ -798,10 +822,16 @@ _turnManager = NodePath("../../TurnManager")
 
 [node name="TreasureChest" parent="MapObjects" unique_id=1288778342 node_paths=PackedStringArray("_rewardDialog") instance=ExtResource("43_hccsp")]
 position = Vector2(-50, 339)
+ExperienceReward = 500
 _rewardDialog = NodePath("../../HUD/RewardDialog")
 
 [node name="TreasureChest2" parent="MapObjects" unique_id=1068442281 node_paths=PackedStringArray("_rewardDialog") instance=ExtResource("43_hccsp")]
 position = Vector2(-110, 271)
+_rewardDialog = NodePath("../../HUD/RewardDialog")
+
+[node name="TreasureChest3" parent="MapObjects" unique_id=232878528 node_paths=PackedStringArray("_rewardDialog") instance=ExtResource("43_hccsp")]
+position = Vector2(-110, 318)
+ExperienceReward = 5000
 _rewardDialog = NodePath("../../HUD/RewardDialog")
 
 [node name="Tree" parent="MapObjects" unique_id=2047135447 instance=ExtResource("44_ld054")]
